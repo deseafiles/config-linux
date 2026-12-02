@@ -1,0 +1,122 @@
+{
+  "position": "top",
+  "margin-top": 5,
+  "reload_style_on_change": true,
+
+  "modules-center": [ 
+    // "tray", 
+    "clock", 
+    "custom/media", 
+    "niri/workspaces",
+    //"custom/tomat",
+    "group/volume", 
+    "network",  
+    "battery" ],
+
+  "modules-left": [
+    "custom/tomat"
+  ],
+
+  "niri/workspaces": {
+    "format": "{icon}",
+    "all-outputs": false,
+    "active-only": false,
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "default": "",
+      "urgent": "⚠"
+    }
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "{:%H:%M}",
+    "format-alt": "{:%A, %d %B %Y}"
+  },
+
+  "custom/media": {
+    "format": "{}",
+    "escape": true,
+    "return-type": "json",
+    "max-length": 40,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl stop",
+    "smooth-scrolling-threshold": 1,
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "exec": "playerctl --follow metadata --format '{\"text\": \"{{artist}} - {{title}}\"}'"
+  },
+
+  // "pulseaudio/slider": {
+  //   "min": 0,
+  //   "max": 100,
+  //   "orientation": "horizontal"
+  // },
+
+  "custom/tomat": {
+    "exec": "tomat status",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "tomat toggle",
+    "on-click-right": "tomat skip"
+  },
+
+"pulseaudio": {
+  "format": "{icon}",
+  "format-bluetooth": "󰂯",
+  "format-muted": "󰖁 ",
+  "format-icons": {
+    "headphone": "󰋋",
+    "phone": "󰏲",
+    "headset": "󰋎",
+    "default": ["󰕿", "󰖀", "󰕾"]
+  },
+  "on-click": "pavucontrol",
+  "ignored-sinks": ["Easy Effects Sink"],
+  "scroll-step": 1,
+  "tooltip-format": "Volume: {volume}%"
+},
+
+  "group/volume": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": true
+    },
+    "modules": ["pulseaudio"]
+  }, 
+
+  "network": {
+    "interface": "wlo1",
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "max-length": 50,
+    "tooltip-format": "Connected: {essid} ({signalStrength}%)",
+    "on-click": "nm-connection-editor"
+  },
+
+  "battery": {
+    "format": "{icon}",
+    "format-charging": "",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "Battery is at {capacity}%"
+  },
+
+  "tray": {
+    "icon-size": 14,
+    "spacing": 10
+  }
+}

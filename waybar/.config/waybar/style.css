@@ -1,0 +1,193 @@
+@import "./rose-pine-moon.css";
+
+* {
+  /* reference the color by using @color-name */
+  border: none;
+  border-radius: 0px;
+  font-family: "FiraCode";
+  font-size: 14px;
+  padding: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.modules-center {
+  background: @surface;
+  padding: 6px 12px;
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.modules-left {
+  background: @surface;
+  padding: 6px 12px;
+  margin: 0 0 0 12px;
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+
+window#waybar {
+  background: transparent;
+}
+
+tooltip {
+  background: rgba(42, 39, 63, 0.95); /* @surface dengan alpha */
+  border: 1px solid @highlightMed;
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+tooltip label {
+  color: @text;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+#workspaces {
+  background: transparent;
+  padding: 0;
+  margin: 0 10px;
+  border: none;
+  box-shadow: none;
+}
+
+#workspaces button {
+  background: transparent;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border-radius: 18px;
+  box-shadow: none;
+  color: @subtle;
+  transition: all 0.25s ease-in-out;
+}
+
+#workspaces button:hover {
+  background: @highlightLow;
+  color: @text;
+}
+
+#workspaces button.active {
+  background: linear-gradient(
+    135deg,
+    @iris,
+    @foam
+  );
+  color: @base;
+  min-width: 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+#workspaces button.urgent {
+  background: @love;
+  color: @base;
+}
+
+#battery,
+#pulseaudio,
+#clock,
+#network,
+#custom-media {
+  background: rgba(42, 39, 63, 0.75);
+  padding: 4px 12px;
+  margin: 0 6px;
+  border-radius: 18px;
+  border: 1px solid @highlightLow;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  color: @text;
+}
+
+#battery:hover,
+#pulseaudio:hover,
+#clock:hover,
+#network:hover,
+#custom-media:hover {
+  background: @highlightLow;
+  color: @foam;
+}
+
+#custom-tomat {
+  padding: 0 10px;
+  margin: 0 5px;
+  border-radius: 5px;
+}
+
+#custom-tomat.work {
+  background-color: @subtle;
+  padding: 6px 12px;
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  background: linear-gradient(
+    135deg,
+    @iris,
+    @foam
+  );
+  color: @base;
+}
+
+#custom-tomat.work-paused {
+  background: transparent;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border-radius: 18px;
+  box-shadow: none;
+  color: @subtle;
+  transition: all 0.25s ease-in-out;
+}
+
+#custom-tomat.break {
+  background-color: @muted;
+  padding: 6px 12px;
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  background: linear-gradient(
+    135deg,
+    @love,
+    @iris
+  );
+  color: @base;
+}
+
+#custom-tomat.break-paused {
+  background: transparent;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border-radius: 18px;
+  box-shadow: none;
+  color: @subtle;
+  transition: all 0.25s ease-in-out;
+}
+
+#custom-tomat.long-break {
+  background: transparent;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border-radius: 18px;
+  box-shadow: none;
+  color: @text;
+  transition: all 0.25s ease-in-out;
+}
+#custom-tomat.long-break-paused {
+  background: transparent;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border-radius: 18px;
+  box-shadow: none;
+  color: @subtle;
+  transition: all 0.25s ease-in-out;
+}
+/* #pulseaudio-slider slider { */
+/*   min-width: 100px; */
+/*   min-height: 6px; */
+/* } */
+/**/
+/* #pulseaudio-slider trough { */
+/*   min-height: 6px; */
+/* } */
+/**/
+/* #pulseaudio-slider highlight { */
+/*   background: @iris; */
+/*   border-radius: 6px; */
+/* } */
+/**/
