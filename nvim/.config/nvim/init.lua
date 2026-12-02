@@ -99,7 +99,7 @@ require("lazy").setup({
         -- or leave it empty to use the default settings
         -- refer to the configuration section below
         bigfile = { enabled = true },
-        dashboard = { enabled = true },
+        dashboard = { enabled = false },
         explorer = { enabled = false },
         indent = { enabled = true },
         input = { enabled = true },
@@ -316,30 +316,40 @@ require("lazy").setup({
       version = '1.*',
       opts = {}, -- lazy.nvim will implicitly calls `setup {}`
     },
-    {
-        'nvim-treesitter/nvim-treesitter',
-        lazy = false,
-        build = ':TSUpdate',
-        config = function()
-            require('nvim-treesitter').setup({
-                install_dir = vim.fn.stdpath('data') .. '/site',
-            })
-
-            require('nvim-treesitter').install({
-                'lua',
-                'python',
-                'dart',
-                'javascript',
-                'typescript',
-                'json',
-                'html',
-                'css',
-                'bash',
-                'markdown',
-                'typst',
-            })
-        end,
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = {
+      ensure_installed = {
+        "vim", "lua", "vimdoc",
+        "html", "css", "python",
+        "go", "gomod", "gosum", "gowork",
+      },
     },
+  },    
+    -- {
+    --     'nvim-treesitter/nvim-treesitter',
+    --     lazy = false,
+    --     build = ':TSUpdate',
+    --     config = function()
+    --         require('nvim-treesitter').setup({
+    --             install_dir = vim.fn.stdpath('data') .. '/site',
+    --         })
+    --
+    --         require('nvim-treesitter').install({
+    --             'lua',
+    --             'python',
+    --             'dart',
+    --             'javascript',
+    --             'typescript',
+    --             'json',
+    --             'html',
+    --             'css',
+    --             'bash',
+    --             'markdown',
+    --             'typst',
+    --         })
+    --     end,
+    -- },
     -- { "nvim-treesitter/nvim-treesitter", branch ="master", build = ":TSUpdate", event = {
     --  "BufReadPre", "BufNewFile"},
     --
@@ -458,8 +468,9 @@ require('telekasten').setup({
   home = vim.fn.expand("~/Documents/notes"), -- Put the name of your notes directory here
 })
 
-require('plugins.vimtex')
-
+-- require('lua.plugins.vimtex')
+-- require('lua.plugins.treesitter')
+-- require('plugins.treesitter')
 require("mini.align").setup()
 -- Animate common Neovim actions
 -- require("mini.animate").setup()
